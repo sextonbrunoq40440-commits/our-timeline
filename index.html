@@ -8,6 +8,16 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- 背景音乐 -->
+<audio id="bgm" loop>
+  <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 音乐控制按钮 -->
+<button id="musicBtn" class="music-btn" title="播放/暂停音乐"
+  style="position: fixed !important; left: 50% !important; bottom: 40px !important; top: auto !important; right: auto !important; transform: translateX(-50%) !important; width: 68px !important; height: 68px !important; border-radius: 50% !important; border: 2px solid #e85a71 !important; background: white !important; color: #e85a71 !important; font-size: 28px !important; z-index: 99999 !important; display: flex !important; align-items: center !important; justify-content: center !important; box-shadow: 0 6px 25px rgba(0,0,0,0.2) !important; cursor: pointer !important; margin: 0 !important; padding: 0 !important;">
+  ♪
+</button>
   <div class="timeline-container">
     <!-- 向上滚动的区域（过去） -->
     <div class="past-section" id="pastSection">

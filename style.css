@@ -164,4 +164,48 @@ body {
   .center-counter {
     padding: 24px 28px;
   }
+  /* ========== 音乐按钮（强制底部居中 + 加大） ========== */
+.music-btn {
+  position: fixed !important;
+  top: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: 40px !important;
+  transform: translateX(-50%) !important;
+  
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 50% !important;
+  border: 2px solid #e85a71 !important;
+  
+  background-color: #ffffff !important;
+  color: #e85a71 !important;
+  font-size: 28px !important;
+  
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  
+  cursor: pointer !important;
+  z-index: 99999 !important;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.3s ease !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.music-btn:hover {
+  transform: translateX(-50%) scale(1.1) !important;
+  background-color: #fff0f3 !important;
+}
+
+.music-btn.playing {
+  animation: musicRotate 8s linear infinite !important;
+}
+
+@keyframes musicRotate {
+  0%   { transform: translateX(-50%) rotate(0deg); }
+  100% { transform: translateX(-50%) rotate(360deg); }
+}
+
 }

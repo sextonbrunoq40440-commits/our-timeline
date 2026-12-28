@@ -98,7 +98,7 @@ function renderPhotos() {
 // 滚动时让照片出现动画
 function handleScrollAnimation() {
   const items = document.querySelectorAll(".photo-item");
-  
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -113,8 +113,38 @@ function handleScrollAnimation() {
 }
 
 // 页面加载完成后执行
+// 页面加载完成后执行
 document.addEventListener("DOMContentLoaded", () => {
   calculateDays();
   renderPhotos();
   handleScrollAnimation();
+
+  // 背景音乐控制
+  const bgm = document.getElementById('bgm');
+  const musicBtn = document.getElementById('musicBtn');
+
+  if (bgm && musicBtn) {
+    // 尝试自动播放
+    bgm.play().then(() => {
+      // 自动播放成功
+      musicBtn.classList.add('playing');
+      musicBtn.textContent = '❚❚';
+    }).catch(() => {
+      // 自动播放被浏览器拦截（很常见），保持暂停状态，等待用户点击
+      musicBtn.textContent = '♪';
+    });
+
+    // 点击按钮切换播放/暂停
+    musicBtn.addEventListener('click', () => {
+      if (bgm.paused) {
+        bgm.play();
+        musicBtn.classList.add('playing');
+        musicBtn.textContent = '❚❚';
+      } else {
+        bgm.pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.textContent = '♪';
+      }
+    });
+  }
 });
