@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我们的故事</title>
+<link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="timeline-container">
+    <!-- 向上滚动的区域（过去） -->
+    <div class="past-section" id="pastSection">
+      <!-- 照片会由 JS 动态插入 -->
+    </div>
+
+    <!-- 中间固定的天数显示 -->
+    <div class="center-counter">
+      <div class="days-number" id="daysTogether">0</div>
+      <div class="days-label">已经在一起</div>
+      <div class="start-date" id="startDateText"></div>
+    </div>
+
+    <!-- 向下滚动的区域（未来） -->
+    <div class="future-section">
+      <div class="future-placeholder">
+
+        <p>明天还在等着我们一起去创造属于我们的精彩故事 💖</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

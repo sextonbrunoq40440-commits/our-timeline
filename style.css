@@ -1,0 +1,167 @@
+/* ==================== 自定义字体声明 ==================== */
+@font-face {
+  font-family: 'LXGW WenKai';
+  src: url('fonts/LXGWWenKai-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==================== 字体分配 ==================== */
+
+/* 1. 照片描述：复古文艺（使用霞鹜文楷） */
+.photo-date,
+.photo-caption {
+  font-family: 'LXGW WenKai', "Songti SC", "SimSun", serif;
+  font-weight: normal;
+}
+
+/* 2. 中间计时：醒目圆滑大显示（使用系统现代无衬线） */
+.days-number {
+font-family: 'Allura', cursive;
+  font-size: 6.2rem;          /* Allura 比较细，建议稍大一点 */
+  font-weight: normal;
+  color: #e85a71;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.days-label,
+.start-date {
+  font-family: "PingFang SC", "HarmonyOS Sans", "MiSans", "Microsoft YaHei", sans-serif;
+  font-weight: 400;
+}
+
+/* 3. 未来部分：斜体 + 复杂感（使用霞鹜文楷 + 斜体） */
+.future-section {
+  font-family: 'LXGW WenKai', "Songti SC", "SimSun", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "PingFang SC", "HarmonyOS Sans", "MiSans", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: url('bg.jpg') no-repeat center center fixed;
+  background-size: cover;   /* 让图片铺满整个屏幕 */
+  color: #333;
+  overflow-x: hidden;
+}
+
+.timeline-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 中间天数区域（固定在视口中间） */
+.center-counter {
+  position: sticky;
+  top: 20vh;
+  text-align: center;
+  z-index: 10;
+  background: rgba(250, 249, 247, 0.92);
+  padding: 30px 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  backdrop-filter: blur(8px);
+  margin: 40px 0;
+}
+
+.days-number {
+  font-size: 7rem;
+  font-weight: 600;
+  color: #5a83ac;
+  line-height: 1;
+}
+
+.days-label {
+  font-size: 0.85rem;
+  color: #e7abab;
+  margin-top: 1px;
+  letter-spacing: 0.5px;
+}
+
+.start-date {
+  font-size: 0.85rem;
+  color: #e7abab;
+  margin-top: 1px;
+}
+
+/* 过去照片区域 */
+.past-section {
+  width: 100%;
+  max-width: 680px;
+  padding: 40px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.photo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.photo-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.photo-item img {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  display: block;
+}
+
+.photo-caption {
+  margin-top: 5px;
+  text-align: center;
+  color: #946262;
+  font-size: 1rem;
+  line-height: 2;
+}
+
+.photo-date {
+  font-size: 0.85rem;
+  color: #66353f;
+  margin-bottom: 9px;
+  letter-spacing: 1px;
+}
+
+/* 未来区域 */
+.future-section {
+  width: 100%;
+  max-width: 680px;
+  padding: 100px 20px 200px;
+  text-align: center;
+  color: #bbb;
+  font-size: 1.1rem;
+  line-height: 2;
+}
+
+.future-placeholder {
+  opacity: 0.6;
+}
+
+/* 移动端适配 */
+@media (max-width: 600px) {
+  .days-number {
+    font-size: 3.8rem;
+  }
+  .center-counter {
+    padding: 24px 28px;
+  }
+}
